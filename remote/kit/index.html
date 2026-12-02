@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>누리원격 담당자 도구</title>
+<style>
+  :root { --main:#1f5fbf; --main-dark:#174a96; --bg:#f4f7fb; --text:#1d2433; --sub:#5b6577; --red:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:26px; color:var(--main); margin:0 0 4px; }
+  .lead { color:var(--sub); margin:0 0 24px; font-size:14px; }
+  section { background:#fff; border-radius:12px; padding:20px 22px; margin-bottom:18px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  h2 { font-size:18px; margin:0 0 10px; }
+  h2.del { color:var(--red); }
+  ol { margin:0 0 12px; padding-left:20px; }
+  li { margin:2px 0; }
+  .cmd { display:flex; gap:8px; align-items:stretch; }
+  .cmd code { flex:1; background:#f0f3f8; border:1px solid #d8dee8; border-radius:8px; padding:10px 12px; font-family:Consolas,monospace; font-size:13px; word-break:break-all; }
+  button, .dl { border:0; border-radius:8px; background:var(--main); color:#fff; font-size:15px; font-weight:bold; padding:0 18px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; white-space:nowrap; }
+  button:hover, .dl:hover { background:var(--main-dark); }
+  button.red { background:var(--red); }
+  .dl { padding:12px 22px; }
+  .note { font-size:13px; color:var(--sub); margin:10px 0 0; }
+  .warn { font-size:13px; color:var(--red); margin:10px 0 0; }
+  footer { text-align:center; font-size:12px; color:var(--sub); }
+  footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>누리원격 담당자 도구</h1>
+  <p class="lead">OA렌탈관리 담당자용 페이지입니다. 고객에게 안내하지 마세요.</p>
+
+  <section>
+    <h2>① 설치 후 아이콘 만들기 (원격지원 중)</h2>
+    <ol>
+      <li>고객 PC의 RustDesk에서 [설치하기]를 누르고, <b>바탕화면 아이콘 체크를 끈 뒤</b> 설치</li>
+      <li>아래 [복사]를 누르고, 고객 PC에서 <b>Win + R</b> → 붙여넣기 → [확인]</li>
+      <li>UAC 창이 뜨면 [예] → 바탕화면·시작 메뉴에 <b>누리원격</b> 생성</li>
+    </ol>
+    <div class="cmd">
+      <code id="c1">powershell -ep bypass -c "[Net.ServicePointManager]::SecurityProtocol='Tls12';irm https://nuri.sindoida.co.kr/remote/kit/s.txt|iex"</code>
+      <button onclick="cp('c1',this)">복사</button>
+    </div>
+    <p class="note">렌탈관리 해당 거래처에 고객 PC의 누리원격 ID를 등록해 두세요.</p>
+  </section>
+
+  <section>
+    <h2 class="del">② 누리원격 완전 삭제</h2>
+    <ol>
+      <li>고객 PC에서 <b>Win + R</b> → 붙여넣기 → [확인]</li>
+      <li>확인 문구에 <b>Y</b> 입력 → UAC 창에서 [예]</li>
+    </ol>
+    <div class="cmd">
+      <code id="c2">powershell -ep bypass -c "[Net.ServicePointManager]::SecurityProtocol='Tls12';irm https://nuri.sindoida.co.kr/remote/kit/u.txt|iex"</code>
+      <button class="red" onclick="cp('c2',this)">복사</button>
+    </div>
+    <p class="warn">※ 원격 접속 중 실행하면 [예]를 누른 직후 연결이 끊깁니다. 설정까지 지워져 다시 설치하면 ID가 바뀔 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>③ 방문 설치용 (USB)</h2>
+    <p style="margin:0 0 12px">압축을 풀어 <b>누리원격_USB</b> 폴더를 통째로 USB에 넣고, .bat 파일을 더블클릭하세요.</p>
+    <a class="dl" href="nuri_usb_kit.zip" download="누리원격_USB용.zip">USB용 키트 받기</a>
+    <p class="note">누리원격_아이콘_만들기.bat · 누리원격_삭제.bat · 인터넷 없이도 동작</p>
+  </section>
+
+  <footer><a href="../">← 누리원격 고객 페이지</a></footer>
+</div>
+<script>
+function cp(id, btn) {
+  var t = document.getElementById(id).innerText;
+  var done = function () { var o = btn.textContent; btn.textContent = '복사됨 ✓'; setTimeout(function () { btn.textContent = o; }, 1500); };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(t).then(done, function () { fallback(t); done(); });
+  } else { fallback(t); done(); }
+}
+function fallback(t) {
+  var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a);
+  a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
