@@ -89,9 +89,9 @@
     <div>
       <h1><span class="l1">렌탈 계약부터 청구, 미수금까지</span><br>내 PC에서 한 번에</h1>
       <p>거래처·기기·계약을 등록하면 월 청구서와 거래명세서가 만들어지고, 카운터 매수 청구와 AS 접수까지 한 곳에서 관리합니다. 인터넷 없이 내 PC에서 빠르게 동작합니다.</p>
-      <a class="btn" id="dl" href="https://github.com/ksg30802480/nuri-site/releases/download/oa-v1.4.20/OA_Rental_Setup.exe">무료 체험판 내려받기</a>
+      <a class="btn" id="dl" href="https://github.com/ksg30802480/nuri-site/releases/download/oa-v1.4.28/OA_Rental_Setup.exe">무료 체험판 내려받기</a>
       <a class="btn sub" href="#install">설치 방법</a>
-      <div class="meta">Windows 10 / 11 · 버전 <b class="vtxt">1.4.20</b> · 90일(3개월) 무료 체험 · 게시자 신도OA디지털</div>
+      <div class="meta">Windows 10 / 11 · 버전 <b class="vtxt">1.4.28</b> · 90일(3개월) 무료 체험 · 게시자 신도OA디지털</div>
     </div>
     <div class="panel">
       <h4>한 화면에서 관리</h4>
@@ -131,7 +131,7 @@
           <li>입력한 자료는 정식 사용 전환 후에도 그대로 유지</li>
           <li>별도 가입·카드 등록 없음</li>
         </ul>
-        <a class="btn sub" style="margin:16px 0 0;" href="https://github.com/ksg30802480/nuri-site/releases/download/oa-v1.4.20/OA_Rental_Setup.exe">체험판 내려받기</a>
+        <a class="btn sub" style="margin:16px 0 0;" href="https://github.com/ksg30802480/nuri-site/releases/download/oa-v1.4.28/OA_Rental_Setup.exe">체험판 내려받기</a>
       </div>
       <div class="plan">
         <h3>연간 라이선스</h3>
@@ -201,6 +201,18 @@
     <div class="log">
       <div class="cap">버전별 개선내용</div>
       <details open>
+        <summary>※ [OA 렌탈관리] 1.4.28 버전 개선내용 (2026.12)</summary>
+        <div class="body">
+          <ul>
+            <li><b>세금계산서 발행내역</b> — 바로빌로 발행한 세금계산서를 목록으로 보고, 국세청 전송 상태 확인·상세 조회·국세청 즉시 전송·발행취소를 한 화면에서 합니다. 전송이 끝난 건은 취소 버튼이 자동으로 사라집니다.</li>
+            <li><b>수정세금계산서 발행</b> — 이미 발행한 계산서를 착오 정정, 공급가액 변동, 계약의 해제, 이중발급 등 사유별로 정정합니다. 당초 승인번호를 바로빌에서 자동으로 불러와 연결합니다.</li>
+            <li><b>기존 발행분 불러오기</b> — 이 기능 적용 전에 바로빌에서 발행한 계산서를 발행내역에 등록해, 국세청에 전송된 건도 바로 수정발행할 수 있습니다. 잘못 불러온 건은 목록에서만 제거할 수 있습니다.</li>
+            <li><b>청구서·세금계산서 화면 보완</b> — 청구서 입력과 세금계산서 미리보기 화면의 사소한 불편을 고쳤습니다.</li>
+          </ul>
+          <p class="note">※ 세금계산서 기능은 바로빌 연동 정보(환경설정 &gt; 나의 정보)를 등록한 뒤에 사용할 수 있습니다.</p>
+        </div>
+      </details>
+      <details>
         <summary>※ [OA 렌탈관리] 1.4.20 버전 개선내용 (2026.11)</summary>
         <div class="body">
           <ul>
@@ -273,7 +285,7 @@
     </div>
   </section>
 
-  <footer>© 신도OA디지털 · OA 렌탈관리 <span id="ver">1.4.20</span> · <a href="/" style="color:inherit">누리 홈페이지</a> · <a href="../hansungform/" style="color:inherit">한성폼</a> · 문의 <a href="tel:031-433-2480" style="color:inherit">031-433-2480</a></footer>
+  <footer>© 신도OA디지털 · OA 렌탈관리 <span id="ver">1.4.28</span> · <a href="/" style="color:inherit">누리 홈페이지</a> · <a href="../hansungform/" style="color:inherit">한성폼</a> · 문의 <a href="tel:031-433-2480" style="color:inherit">031-433-2480</a></footer>
 </div>
 <script>
 fetch('license.json', {cache:'no-store'}).then(r => r.json()).then(j => {
